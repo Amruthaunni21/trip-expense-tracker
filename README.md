@@ -96,3 +96,6 @@ The React app will run at `http://localhost:5173` and proxy `/api/*` requests to
 - `GET /api/expenses` — Returns all expenses sorted by `date` descending (supports optional `?category=<Category>`)
 - `POST /api/expenses` — Validates and creates a new expense
 - `DELETE /api/expenses/:id` — Validates the MongoDB ObjectId and deletes the expense
+## Deployment
+
+Deployed on AWS EC2 using Docker Compose and GitHub Actions CI/CD.

@@ -1,31 +1,31 @@
-
 services:
   mongodb:
     image: mongo:8.0
     container_name: mongodb
-    ports:
-      - "27017:27017"
     volumes:
       - mongo-data:/data/db
+    restart: unless-stopped
 
   backend:
-    build: ./backend
+    image: 691831300291.dkr.ecr.ap-southeast-2.amazonaws.com/tracker-backend:latest
     container_name: trip-backend
-    ports:
-      - "5001:5000"
+    depends_on:
+      - mongodb
     environment:
       PORT: 5000
       MONGODB_URI: mongodb://mongodb:27017/trip_expense_tracker
-    depends_on:
-      - mongodb
+    expose:
+      - "5000"
+    restart: unless-stopped
 
   frontend:
-    build: ./frontend
+    image: 691831300291.dkr.ecr.ap-southeast-2.amazonaws.com/tracker-frontend:latest
     container_name: trip-frontend
-    ports:
-      - "5173:5173"
     depends_on:
       - backend
+    ports:
+      - "80:80"
+    restart: unless-stopped
 
 volumes:
   mongo-data:
